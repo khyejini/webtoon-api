@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git push:*)",
+      "Bash(C:UserskhyejIdeaProjectswebtoon-apigradlew.bat bootRun)",
+      "Bash(export JAVA_HOME=\"/c/Users/khyej/.jdks/corretto-17.0.18\")",
+      "Bash(./gradlew.bat test:*)",
+      "Bash(gh auth:*)"
+    ]
+  }
+}
