@@ -64,7 +64,7 @@ class EpisodeServiceConcurrencyTest {
     }
 
     @Test
-    @DisplayName("중복 구매 - 이미 구매 완료된 에피소드를 다시 구매하면 ALREADY_ERROR 발생")
+    @DisplayName("중복 구매 - 이미 구매 완료된 에피소드를 다시 구매하면 ALREADY_PURCHASE_ERROR 발생")
     void 중복_구매_예외_테스트() {
         // given - 먼저 정상 구매
         episodeService.purchaseEpisode(USER_ID, EPISODE_ID);
@@ -74,7 +74,7 @@ class EpisodeServiceConcurrencyTest {
                 .isInstanceOf(WebtoonException.class)
                 .satisfies(e -> {
                     WebtoonException we = (WebtoonException) e;
-                    assertThat(we.getErrorCode()).isEqualTo(ErrorCode.ALREADY_ERROR);
+                    assertThat(we.getErrorCode()).isEqualTo(ErrorCode.ALREADY_PURCHASE_ERROR);
                 });
     }
 
@@ -101,7 +101,7 @@ class EpisodeServiceConcurrencyTest {
                     episodeService.purchaseEpisode(USER_ID, EPISODE_ID);
                     successCount.incrementAndGet();
                 } catch (WebtoonException e) {
-                    if (ErrorCode.ALREADY_ERROR.equals(e.getErrorCode())) {
+                    if (ErrorCode.ALREADY_PURCHASE_ERROR.equals(e.getErrorCode())) {
                         alreadyErrorCount.incrementAndGet();
                     } else {
                         otherErrorCount.incrementAndGet();
