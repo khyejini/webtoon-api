@@ -1,0 +1,24 @@
+-- USER 예시 데이터
+INSERT INTO webtoon.`USER` (USER_ID, LOGIN_ID, USER_NAME, STATUS, REG_DTTM, EXP_DTTM, MOD_DTTM) VALUES
+(1, 'user01', '홍길동',  'A', NOW(), NULL, NULL),
+(2, 'user02', '김철수',  'A', NOW(), NULL, NULL),
+(3, 'user03', '이영희',  'A', NOW(), NULL, NULL),
+(4, 'user04', '박지민',  'B', NOW(), NULL, NULL),
+(5, 'user05', '최해지',  'E', NOW(), NOW(), NULL)
+;
+
+-- EPISODE 예시 데이터
+INSERT INTO webtoon.EPISODE (EPISODE_ID, TOON_ID, CONTENT_ID, EPISODE_NO, EPISODE_TITLE, PRICE, OPEN_YN, REG_DTTM, MOD_DTTM) VALUES
+(1,  1, 101, 1,  '1화 - 시작',    0,   'Y', NOW(), NOW()),
+(2,  1, 102, 2,  '2화 - 변신',    0,   'Y', NOW(), NOW()),
+(3,  1, 103, 3,  '3화 - 첫 만남', 200, 'Y', NOW(), NOW()),
+(4,  1, 104, 4,  '4화 - 비밀',    200, 'N', NOW(), NULL),
+(5,  2, 201, 1,  '1화 - 전학생',  0,   'Y', NOW(), NOW()),
+(6,  2, 202, 2,  '2화 - 새 출발', 0,   'Y', NOW(), NOW()),
+(7,  2, 203, 3,  '3화 - 도전',    300, 'Y', NOW(), NOW()),
+(8,  3, 301, 1,  '1화',          0,   'Y', NOW(), NOW()),
+(9,  3, 302, 2,  '2화',          0,   'Y', NOW(), NOW()),
+(10, 3, 303, 3,  '3화',          300, 'N', NOW(), NULL)
+;
+
+commit;
